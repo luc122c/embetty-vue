@@ -55,6 +55,7 @@
     "build:lib": "vite build",
     "dev": "vite",
     "lint": "eslint",
+    "test": "vitest run",
     "version": "npm run build && git add -A dist"
   },
   "engines": {
@@ -69,12 +70,15 @@
   "devDependencies": {
     "@eslint/js": "^10.0.0",
     "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/test-utils": "^2.6.0",
     "eslint": "^10.0.3",
     "eslint-plugin-package-json": "^1.0.0",
     "eslint-plugin-vue": "^10.0.0",
     "globals": "^17.4.0",
+    "jsdom": "^31.3.0",
     "sass": "^1.97.3",
     "vite": "^7.3.1",
+    "vitest": "^5.1.2",
     "vue": "^3.5.47",
     "vue-eslint-parser": "^10.4.0"
   }
