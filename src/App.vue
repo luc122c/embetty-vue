@@ -8,15 +8,18 @@
 
     <article>
       <h3>NPM</h3>
-      <pre class="language-js"><code>import EmbettyVue from 'embetty-vue';
+      <pre class="language-js"><code>import { createApp } from 'vue';
+      import EmbettyVue from 'embetty-vue';
 
-      Vue.use(EmbettyVue, {
+      createApp(App)
+      .use(EmbettyVue, {
       // required
       serverUrl: '/path/to/embetty-server', // without trailing spaces
 
       // optional
       posterImageMode: 'cover' // or 'contain', see example below
-      });</code></pre>
+      })
+      .mount('#app');</code></pre>
     </article>
 
 

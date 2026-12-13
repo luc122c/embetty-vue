@@ -61,25 +61,21 @@
     "node": ">=24"
   },
   "peerDependencies": {
-    "vue": "^2.7.0"
+    "vue": "^3.0.0"
   },
   "dependencies": {
     "vue-ts-types": "^1.9.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.0",
-    "@babel/preset-env": "^7.29.0",
     "@eslint/js": "^10.0.0",
-    "@rollup/plugin-babel": "^7.0.0",
-    "@vitejs/plugin-vue2": "^2.3.4",
-    "babel-preset-minify": "^0.5.2",
+    "@vitejs/plugin-vue": "^6.1.1",
     "eslint": "^10.0.3",
     "eslint-plugin-package-json": "^1.0.0",
     "eslint-plugin-vue": "^10.0.0",
     "globals": "^17.4.0",
     "sass": "^1.97.3",
     "vite": "^7.3.1",
-    "vue": "^2.7.0",
+    "vue": "^3.5.47",
     "vue-eslint-parser": "^10.4.0"
   }
 }

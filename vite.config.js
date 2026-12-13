@@ -1,8 +1,5 @@
 import { resolve } from 'node:path';
-import babelPresetEnv from '@babel/preset-env';
-import { getBabelOutputPlugin } from '@rollup/plugin-babel';
-import vitePluginVue2 from '@vitejs/plugin-vue2';
-import babelPresetMinify from 'babel-preset-minify';
+import vue from '@vitejs/plugin-vue';
 import { defineConfig } from 'vite';
 
 export default defineConfig(function({ mode }) {
@@ -12,7 +9,7 @@ export default defineConfig(function({ mode }) {
 
   return {
     plugins: [
-      vitePluginVue2(),
+      vue(),
       ...(isBrowserBuild ? [] : [{
         name: 'no-css',
         generateBundle(options, bundle) {
@@ -41,18 +38,7 @@ export default defineConfig(function({ mode }) {
           },
           ...(
             isBrowserBuild
-              ? {
-                assetFileNames: () => `embetty-vue${minSuffix}.css`,
-                plugins: [
-                  getBabelOutputPlugin({
-                    allowAllFormats: true,
-                    presets: [
-                      [babelPresetEnv, { targets: { ie: 11 } }],
-                      ...(shouldMinify ? [babelPresetMinify] : [])
-                    ]
-                  })
-                ]
-              }
+              ? { assetFileNames: () => `embetty-vue${minSuffix}.css` }
               : { exports: 'named' }
           )
         }
