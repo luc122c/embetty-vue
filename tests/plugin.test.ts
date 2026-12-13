@@ -31,13 +31,13 @@ describe('browser wrapper', () => {
   it('auto-installs the plugin on apps created via the global build', async () => {
     vi.resetModules();
     const use = vi.fn();
-    const originalCreateApp = vi.fn((..._args: unknown[]) => ({ use }));
+    const originalCreateApp = vi.fn(() => ({ use }));
     const vueGlobal = { createApp: originalCreateApp };
     window.Vue = vueGlobal as unknown as Window['Vue'];
 
     await import('../src/browser-wrapper.js');
 
-    const app = vueGlobal.createApp({});
+    const app = vueGlobal.createApp();
 
     expect(originalCreateApp).toHaveBeenCalledOnce();
     expect(use).toHaveBeenCalledOnce();

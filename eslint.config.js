@@ -33,7 +33,12 @@ export default [
   },
   {
     ...eslintPluginVitest.configs.recommended,
-    files: ['tests/**/*.js']
+    files: ['tests/**/*.ts'],
+    rules: {
+      ...eslintPluginVitest.configs.recommended.rules,
+      // createApp({}) in tests is not a component definition
+      'vue/one-component-per-file': 'off'
+    }
   },
   {
     languageOptions: {
