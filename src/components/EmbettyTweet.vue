@@ -59,20 +59,21 @@
   </div>
 </template>
 
-<script>
+<script lang="ts">
 import EmbettyEmbed from './EmbettyEmbed.vue';
+import { defineComponent } from 'vue';
 import { booleanProp, stringProp } from 'vue-ts-types';
 
 const LINK_IMAGE_SIZE = 125;
 const MIN_WINDOW_WIDTH = 600;
 const MAX_TRUNCATION_ITERATIONS = 200;
 
-export default {
+export default defineComponent({
   name: 'EmbettyTweet',
   extends: EmbettyEmbed,
   props: {
     status: stringProp((statusId) => {
-      if (/^\d{6,}$/.test(statusId)) {
+      if (typeof statusId === 'string' && /^\d{6,}$/.test(statusId)) {
         return undefined;
       }
 
@@ -85,7 +86,7 @@ export default {
    */
   data() {
     return {
-      linkDescription: null
+      linkDescription: null as string | null
     };
   },
   computed: {
@@ -116,15 +117,15 @@ export default {
      */
     fullText() {
       return this.data.full_text
-        .replace(/(https:\/\/[^\s]+)/g, link => {
+        .replace(/(https:\/\/[^\s]+)/g, (link: string) => {
           if (this.media.length > 0 && this.media[0].url === link) {
             return '';
           }
 
           return `<a href="${link}">${link}</a>`;
         })
-        .replace(/#(\w+)/g, (hashtag, word) => `<a href="https://twitter.com/hashtag/${word}">${hashtag}</a>`)
-        .replace(/@(\w+)/g, (name, word) => `<a href="https://twitter.com/${word}">${name}</a>`);
+        .replace(/#(\w+)/g, (hashtag: string, word: string) => `<a href="https://twitter.com/hashtag/${word}">${hashtag}</a>`)
+        .replace(/@(\w+)/g, (name: string, word: string) => `<a href="https://twitter.com/${word}">${name}</a>`);
     },
 
     /**
@@ -133,7 +134,7 @@ export default {
     media() {
       const extended = this.data.extended_entities || {};
       const media = extended.media || [];
-      return media.map((m, idx) => {
+      return media.map((m: any, idx: number) => {
         m.imageUrl = `${this.url}-images-${idx}`;
         return m;
       });
@@ -247,10 +248,8 @@ export default {
         return;
       }
 
-      /** @type Element */
-      const section = this.$refs.link;
-      /** @type Element */
-      const linkBody = this.$refs.linkBody;
+      const section = this.$refs.link as Element | undefined;
+      const linkBody = this.$refs.linkBody as Element | undefined;
 
       if (!section || !linkBody) {
         return;
@@ -284,8 +283,8 @@ export default {
           return;
         }
 
-        last = this.linkDescription;
-        this.linkDescription = this.linkDescription.replace(/\W*\s(\S)*$/, '…');
+        last = this.linkDescription!;
+        this.linkDescription = this.linkDescription!.replace(/\W*\s(\S)*$/, '…');
         counter++;
 
         // wait for Vue to render until we measure again
@@ -295,7 +294,7 @@ export default {
       this.$nextTick(reduceLinkDescriptionLength);
     }
   }
-};
+});
 </script>
 
 <style lang="scss">

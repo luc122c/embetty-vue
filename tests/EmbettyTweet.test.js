@@ -2,7 +2,7 @@ import { flushPromises, mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
 
 import EmbettyTweet from '../src/components/EmbettyTweet.vue';
-import { EmbettyPlugin } from '../src/plugin.js';
+import { EmbettyPlugin } from '../src/plugin';
 
 const tweetData = {
   id_str: '928365837123227654',

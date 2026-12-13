@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import EmbettyVideo from '../src/components/EmbettyVideo.vue';
-import { EmbettyPlugin } from '../src/plugin.js';
+import { EmbettyPlugin } from '../src/plugin';
 
 const global = {
   plugins: [[EmbettyPlugin, { serverUrl: 'http://localhost:3000' }]]

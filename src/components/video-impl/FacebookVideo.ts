@@ -1,26 +1,27 @@
-/** @type VideoImpl */
-const FacebookVideo = {
+import type { VideoData, VideoImpl } from '../../types';
+
+const FacebookVideo: VideoImpl = {
   /**
-   * @param {!string} videoId The ID of the video.
-   * @returns {?string} The embetty-server API endpoint to get the video data from.
+   * @param videoId The ID of the video.
+   * @returns The embetty-server API endpoint to get the video data from.
    */
   getVideoDataApiEndpoint(videoId) {
     return `/video/facebook/${videoId}`;
   },
 
   /**
-   * @param {!string} videoId The ID of the video.
-   * @returns {!string} The embetty-server API endpoint to get the poster image from.
+   * @param videoId The ID of the video.
+   * @returns The embetty-server API endpoint to get the poster image from.
    */
   getPosterImageApiEndpoint(videoId) {
     return `/video/facebook/${videoId}-poster-image`;
   },
 
   /**
-   * @param {!VideoData} videoData All data required to render the video iframe.
-   * @returns {!string} The <iframe> playing the video.
+   * @param videoData All data required to render the video iframe.
+   * @returns The <iframe> playing the video.
    */
-  getIframe(videoData) {
+  getIframe(videoData: VideoData) {
     const canonicalUrl = encodeURIComponent(videoData.serverData.canonicalUrl);
     const iframeSrc = `https://www.facebook.com/plugins/video.php?href=${canonicalUrl}` +
       `&show_text=0&autoplay=1&mute=0&width=${videoData.width}`;

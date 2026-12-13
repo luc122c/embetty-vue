@@ -1,7 +1,7 @@
 import { createApp } from 'vue';
 import { describe, expect, it, vi } from 'vitest';
 
-import { EmbettyPlugin, EmbettyTweet, EmbettyVideo } from '../src/plugin.js';
+import { EmbettyPlugin, EmbettyTweet, EmbettyVideo } from '../src/plugin';
 
 describe('EmbettyPlugin', () => {
   it('registers both components and the global options', () => {

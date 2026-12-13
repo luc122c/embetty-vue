@@ -39,34 +39,35 @@
   </div>
 </template>
 
-<script>
+<script lang="ts">
 import EmbettyEmbed from './EmbettyEmbed.vue';
+import { defineComponent } from 'vue';
 import { numberProp, oneOfProp, oneOfTypesProp, stringProp } from 'vue-ts-types';
 
 import { videoImplementations } from './video-impl/index';
 
-export default {
+export default defineComponent({
   name: 'EmbettyVideo',
   extends: EmbettyEmbed,
   props: {
     width: numberProp().nullable,
     height: numberProp().nullable,
     type: stringProp((videoType) => {
-      if (videoType in videoImplementations) {
+      if (typeof videoType === 'string' && videoType in videoImplementations) {
         return undefined;
       }
 
       return `Expected one of: ${Object.keys(videoImplementations).join(', ')}`;
     }).required,
     videoId: stringProp((videoId) => {
-      if (/^[a-zA-Z0-9_-]{6,}$/.test(videoId) || videoId.startsWith('http')) {
+      if (typeof videoId === 'string' && (/^[a-zA-Z0-9_-]{6,}$/.test(videoId) || videoId.startsWith('http'))) {
         return undefined;
       }
 
       return 'Expected a valid video ID';
     }).required,
     /** The number of seconds (or a string in the format `XXhXXmXXs`) to start playback after. */
-    startAt: oneOfTypesProp([Number, String], (startAt) => {
+    startAt: oneOfTypesProp<number | string>([Number, String], (startAt) => {
       if (typeof startAt === 'number') {
         if (startAt % 1 === 0 && startAt >= 0) {
           return undefined;
@@ -75,7 +76,7 @@ export default {
         return 'Expected a non-negative integer';
       }
 
-      if (/^(?:(?:\d+h)?\d+m)?\d+s?$/.test(startAt)) {
+      if (typeof startAt === 'string' && /^(?:(?:\d+h)?\d+m)?\d+s?$/.test(startAt)) {
         return undefined;
       }
 
@@ -176,7 +177,7 @@ export default {
       this.$emit('activated');
     }
   }
-};
+});
 </script>
 
 <style lang="scss">
