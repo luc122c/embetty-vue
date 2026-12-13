@@ -1,10 +1,11 @@
+import type { MountingOptions } from '@vue/test-utils';
 import { mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import EmbettyVideo from '../src/components/EmbettyVideo.vue';
 import { EmbettyPlugin } from '../src/plugin';
 
-const global = {
+const globalOptions: NonNullable<MountingOptions<typeof EmbettyVideo>['global']> = {
   plugins: [[EmbettyPlugin, { serverUrl: 'http://localhost:3000' }]]
 };
 
@@ -16,7 +17,7 @@ describe('EmbettyVideo', () => {
   it('renders the poster and activates the video on click', async () => {
     const wrapper = mount(EmbettyVideo, {
       props: { type: 'youtube', videoId: 'm6UOo2YGbIE' },
-      global
+      global: globalOptions
     });
 
     expect(wrapper.find('.poster').exists()).toBe(true);
@@ -39,7 +40,7 @@ describe('EmbettyVideo', () => {
         videoId: 'm6UOo2YGbIE',
         serverUrl: 'http://example.com/embetty'
       },
-      global
+      global: globalOptions
     });
 
     expect(wrapper.find('.poster').attributes('style')).toContain(
@@ -50,29 +51,29 @@ describe('EmbettyVideo', () => {
   it('validates the type prop', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
-    expect(EmbettyVideo.props.type.validator('youtube')).toBe(true);
-    expect(EmbettyVideo.props.type.validator('unknown')).toBe(false);
+    expect(EmbettyVideo.props.type.validator!('youtube')).toBe(true);
+    expect(EmbettyVideo.props.type.validator!('unknown')).toBe(false);
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('Expected one of'));
   });
 
   it('validates the video ID prop', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
-    expect(EmbettyVideo.props.videoId.validator('m6UOo2YGbIE')).toBe(true);
-    expect(EmbettyVideo.props.videoId.validator('https://example.com/video.mp4')).toBe(true);
-    expect(EmbettyVideo.props.videoId.validator('no')).toBe(false);
+    expect(EmbettyVideo.props.videoId.validator!('m6UOo2YGbIE')).toBe(true);
+    expect(EmbettyVideo.props.videoId.validator!('https://example.com/video.mp4')).toBe(true);
+    expect(EmbettyVideo.props.videoId.validator!('no')).toBe(false);
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('Expected a valid video ID'));
   });
 
   it('validates the startAt prop', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
-    expect(EmbettyVideo.props.startAt.validator(97)).toBe(true);
-    expect(EmbettyVideo.props.startAt.validator('97')).toBe(true);
-    expect(EmbettyVideo.props.startAt.validator('1h23m45s')).toBe(true);
-    expect(EmbettyVideo.props.startAt.validator(-1)).toBe(false);
+    expect(EmbettyVideo.props.startAt.validator!(97)).toBe(true);
+    expect(EmbettyVideo.props.startAt.validator!('97')).toBe(true);
+    expect(EmbettyVideo.props.startAt.validator!('1h23m45s')).toBe(true);
+    expect(EmbettyVideo.props.startAt.validator!(-1)).toBe(false);
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('Expected a non-negative integer'));
-    expect(EmbettyVideo.props.startAt.validator('abc')).toBe(false);
+    expect(EmbettyVideo.props.startAt.validator!('abc')).toBe(false);
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('Expected a valid time string'));
   });
 });

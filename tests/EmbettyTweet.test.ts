@@ -1,3 +1,4 @@
+import type { MountingOptions } from '@vue/test-utils';
 import { flushPromises, mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -25,7 +26,7 @@ const tweetData = {
   }
 };
 
-const global = {
+const globalOptions: NonNullable<MountingOptions<typeof EmbettyTweet>['global']> = {
   plugins: [[EmbettyPlugin, { serverUrl: 'http://localhost:3000' }]]
 };
 
@@ -38,7 +39,7 @@ describe('EmbettyTweet', () => {
 
     const wrapper = mount(EmbettyTweet, {
       props: { status: '928365837123227654' },
-      global
+      global: globalOptions
     });
     await flushPromises();
 
@@ -52,7 +53,7 @@ describe('EmbettyTweet', () => {
   });
 
   it('renders the answered tweet for replies', async () => {
-    const fetchMock = vi.fn(url => Promise.resolve({
+    const fetchMock = vi.fn((url: string) => Promise.resolve({
       json: () => Promise.resolve(
         url.endsWith('/928365837123227654')
           ? { ...structuredClone(tweetData), in_reply_to_status_id_str: '123456789' }
@@ -63,7 +64,7 @@ describe('EmbettyTweet', () => {
 
     const wrapper = mount(EmbettyTweet, {
       props: { status: '928365837123227654' },
-      global
+      global: globalOptions
     });
     await flushPromises();
 
@@ -74,8 +75,8 @@ describe('EmbettyTweet', () => {
   it('validates the status prop', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
-    expect(EmbettyTweet.props.status.validator('928365837123227654')).toBe(true);
-    expect(EmbettyTweet.props.status.validator('abc')).toBe(false);
+    expect(EmbettyTweet.props.status.validator!('928365837123227654')).toBe(true);
+    expect(EmbettyTweet.props.status.validator!('abc')).toBe(false);
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('Expected a valid Twitter status ID'));
   });
 });
