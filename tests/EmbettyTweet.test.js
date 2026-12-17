@@ -1,5 +1,5 @@
 import { flushPromises, mount } from '@vue/test-utils';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import EmbettyTweet from '../src/components/EmbettyTweet.vue';
 import { EmbettyPlugin } from '../src/plugin.js';
@@ -30,14 +30,10 @@ const global = {
 };
 
 describe('EmbettyTweet', () => {
-  afterEach(() => {
-    vi.unstubAllGlobals();
-  });
-
   it('fetches and renders the tweet', async () => {
-    const fetchMock = vi.fn(() => Promise.resolve({
+    const fetchMock = vi.fn().mockResolvedValue({
       json: () => Promise.resolve(structuredClone(tweetData))
-    }));
+    });
     vi.stubGlobal('fetch', fetchMock);
 
     const wrapper = mount(EmbettyTweet, {

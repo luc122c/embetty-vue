@@ -25,7 +25,10 @@ describe('EmbettyPlugin', () => {
     expect(app.config.globalProperties._embettyVueOptions).toEqual({});
   });
 
-  it('browser wrapper auto-installs the plugin on apps created via the global build', async () => {
+});
+
+describe('browser wrapper', () => {
+  it('auto-installs the plugin on apps created via the global build', async () => {
     vi.resetModules();
     const use = vi.fn();
     const originalCreateApp = vi.fn(() => ({ use }));
