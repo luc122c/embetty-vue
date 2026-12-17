@@ -36,7 +36,7 @@ export default {
       }
 
       if (!this._embettyVueOptions.serverUrl) {
-        throw new Error(`serverUrl is neither set directly on the ${this.$vnode.tag} component nor globally.`);
+        throw new Error(`serverUrl is neither set directly on the ${this.$options.name} component nor globally.`);
       }
 
       return this._embettyVueOptions.serverUrl;

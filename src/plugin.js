@@ -3,13 +3,13 @@ import EmbettyVideo from './components/EmbettyVideo.vue';
 
 const EmbettyPlugin = {
   /**
-   * @param {!VueConstructor} Vue The global Vue object.
+   * @param {!import('vue').App} app The Vue app instance.
    * @param {?EmbettyVueOptions} options Options for embetty-vue.
    */
-  install(Vue, options = {}) {
-    Vue.component('EmbettyTweet', EmbettyTweet);
-    Vue.component('EmbettyVideo', EmbettyVideo);
-    Vue.prototype._embettyVueOptions = options;
+  install(app, options = {}) {
+    app.component('EmbettyTweet', EmbettyTweet);
+    app.component('EmbettyVideo', EmbettyVideo);
+    app.config.globalProperties._embettyVueOptions = options;
   }
 };
 

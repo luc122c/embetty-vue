@@ -216,7 +216,9 @@ export default {
         this.fitLinkDescription();
       }
     }, {
-      immediate: true
+      immediate: true,
+      // wait for the DOM update, otherwise $refs are not available yet
+      flush: 'post'
     });
 
     if (window) {
@@ -249,6 +251,10 @@ export default {
       const section = this.$refs.link;
       /** @type Element */
       const linkBody = this.$refs.linkBody;
+
+      if (!section || !linkBody) {
+        return;
+      }
 
       // don't do anything if the mobile view is active
       if (section.clientWidth === linkBody.clientWidth) {
