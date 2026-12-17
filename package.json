@@ -70,6 +70,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.0",
     "@vitejs/plugin-vue": "^6.1.1",
+    "@vitest/eslint-plugin": "^1.6.28",
     "@vue/test-utils": "^2.6.0",
     "eslint": "^10.0.3",
     "eslint-plugin-package-json": "^1.0.0",
