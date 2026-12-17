@@ -9,17 +9,17 @@
     <article>
       <h3>NPM</h3>
       <pre class="language-js"><code>import { createApp } from 'vue';
-      import EmbettyVue from 'embetty-vue';
+import EmbettyVue from 'embetty-vue';
 
-      createApp(App)
-      .use(EmbettyVue, {
-      // required
-      serverUrl: '/path/to/embetty-server', // without trailing spaces
+createApp(App)
+  .use(EmbettyVue, {
+    // required
+    serverUrl: '/path/to/embetty-server', // without trailing spaces
 
-      // optional
-      posterImageMode: 'cover' // or 'contain', see example below
-      })
-      .mount('#app');</code></pre>
+    // optional
+    posterImageMode: 'cover', // or 'contain', see example below
+  })
+  .mount('#app');</code></pre>
     </article>
 
 
