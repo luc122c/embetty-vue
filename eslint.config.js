@@ -1,11 +1,12 @@
 import eslintJs from '@eslint/js';
+import eslintPluginVitest from '@vitest/eslint-plugin';
 import eslintPluginPackageJson from 'eslint-plugin-package-json';
 import eslintPluginVue from 'eslint-plugin-vue';
 import globals from 'globals';
 
 export default [
   {
-    ignores: ['node_modules/', 'dist/', 'tests/']
+    ignores: ['node_modules/', 'dist/']
   },
   eslintJs.configs.recommended,
   ...eslintPluginVue.configs['flat/recommended'],
@@ -17,6 +18,10 @@ export default [
         ...globals.node
       }
     }
+  },
+  {
+    ...eslintPluginVitest.configs.recommended,
+    files: ['tests/**/*.js']
   },
   {
     languageOptions: {

@@ -1,6 +1,6 @@
 import { resolve } from 'node:path';
 import vue from '@vitejs/plugin-vue';
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig(function({ mode }) {
   const isBrowserBuild = mode === 'browser' || mode === 'browser-min';
@@ -21,6 +21,14 @@ export default defineConfig(function({ mode }) {
         }
       }])
     ],
+    test: {
+      environment: 'jsdom',
+      clearMocks: true,
+      mockReset: true,
+      restoreMocks: true,
+      unstubGlobals: true,
+      unstubEnvs: true
+    },
     build: {
       lib: {
         entry: resolve(import.meta.dirname, isBrowserBuild ? 'src/browser-wrapper.js' : 'src/plugin.js'),
