@@ -3,6 +3,8 @@ import eslintPluginVitest from '@vitest/eslint-plugin';
 import eslintPluginPackageJson from 'eslint-plugin-package-json';
 import eslintPluginVue from 'eslint-plugin-vue';
 import globals from 'globals';
+import tseslint from 'typescript-eslint';
+import vueParser from 'vue-eslint-parser';
 
 export default [
   {
@@ -10,6 +12,16 @@ export default [
   },
   eslintJs.configs.recommended,
   ...eslintPluginVue.configs['flat/recommended'],
+  ...tseslint.configs.recommended,
+  {
+    files: ['**/*.vue'],
+    languageOptions: {
+      parser: vueParser,
+      parserOptions: {
+        parser: tseslint.parser
+      }
+    }
+  },
   eslintPluginPackageJson.configs.recommended,
   {
     files: ['*.config.js'],
@@ -21,7 +33,12 @@ export default [
   },
   {
     ...eslintPluginVitest.configs.recommended,
-    files: ['tests/**/*.js']
+    files: ['tests/**/*.ts'],
+    rules: {
+      ...eslintPluginVitest.configs.recommended.rules,
+      // createApp({}) in tests is not a component definition
+      'vue/one-component-per-file': 'off'
+    }
   },
   {
     languageOptions: {
@@ -33,6 +50,8 @@ export default [
       'no-console': process.env.NODE_ENV === 'production' ? 'error' : 'off',
       'no-debugger': process.env.NODE_ENV === 'production' ? 'error' : 'off',
       'no-unused-vars': ['error', { 'args': 'none' }],
+      // the migration still has a few intentional anys (untyped API payloads)
+      '@typescript-eslint/no-explicit-any': 'warn',
       'semi': 'error',
       'no-trailing-spaces': 'error',
       'comma-dangle': ['error', 'never'],

@@ -1,24 +1,24 @@
-/** @type VideoImpl */
-const VimeoVideo = {
+import type { VideoImpl } from '../../types';
+
+const VimeoVideo: VideoImpl = {
   /**
-   * @param {!string} videoId The ID of the video.
-   * @returns {?string} undefined because no additional video data are required for Vimeo.
+   * @returns undefined because no additional video data are required for Vimeo.
    */
-  getVideoDataApiEndpoint(videoId) {
+  getVideoDataApiEndpoint() {
     return undefined;
   },
 
   /**
-   * @param {!string} videoId The ID of the video.
-   * @returns {!string} The embetty-server API endpoint to get the poster image from.
+   * @param videoId The ID of the video.
+   * @returns The embetty-server API endpoint to get the poster image from.
    */
   getPosterImageApiEndpoint(videoId) {
     return `/video/vimeo/${videoId}-poster-image`;
   },
 
   /**
-   * @param {!VideoData} videoData All data required to render the video iframe.
-   * @returns {!string} The <iframe> playing the video.
+   * @param videoData All data required to render the video iframe.
+   * @returns The <iframe> playing the video.
    */
   getIframe(videoData) {
     const src = `https://player.vimeo.com/video/${videoData.videoId}?autoplay=1#t=${videoData.startAt}`;

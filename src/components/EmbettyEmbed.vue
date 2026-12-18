@@ -1,36 +1,39 @@
-<script>
+<script lang="ts">
 import EMBETTY_LOGO from '../assets/embetty.svg?raw';
+import { defineComponent } from 'vue';
 import { stringProp } from 'vue-ts-types';
 
-export default {
+export default defineComponent({
   name: 'EmbettyEmbed',
   props: {
     serverUrl: stringProp().nullable
   },
   /**
-   * @returns {!object} Component's data.
+   * @returns Component's data.
    */
   data() {
     return {
       embettyLogo: EMBETTY_LOGO,
 
       fetched: false,
-      data: undefined
+      // The shape depends on the API endpoint (tweet or video) and is
+      // narrowed in the child components.
+      data: undefined as any
     };
   },
   computed: {
     /**
      * Override this in child components!
-     * @returns {string | undefined} The URL to query for data in this component.
+     * @returns The URL to query for data in this component.
      */
-    url() {
+    url(): string | undefined {
       return undefined;
     },
 
     /**
-     * @returns {!string} The server URL, either from this component's prop or the global config.
+     * @returns The server URL, either from this component's prop or the global config.
      */
-    _serverUrl() {
+    _serverUrl(): string {
       if (this.serverUrl) {
         return this.serverUrl;
       }
@@ -46,9 +49,9 @@ export default {
     url: {
       immediate: true,
       /**
-       * @param {?string} url The newly set URL.
+       * @param url The newly set URL.
        */
-      handler(url) {
+      handler(url: string | undefined) {
         if (url) {
           this.fetchData();
         }
@@ -65,18 +68,18 @@ export default {
         return;
       }
 
-      const response = await window.fetch(this.url);
+      const response = await window.fetch(this.url!);
       this.data = await response.json();
       this.fetched = true;
     },
 
     /**
-     * @param {?string} apiEndpoint The API endpoint of the embetty-server.
-     * @returns {?string} The given URL, prepended with the embetty-server base URL.
+     * @param apiEndpoint The API endpoint of the embetty-server.
+     * @returns The given URL, prepended with the embetty-server base URL.
      */
-    _api(apiEndpoint) {
+    _api(apiEndpoint?: string): string | undefined {
       return apiEndpoint ? (this._serverUrl + apiEndpoint) : undefined;
     }
   }
-};
+});
 </script>

@@ -1,12 +1,14 @@
+import type { App, Plugin } from 'vue';
 import EmbettyTweet from './components/EmbettyTweet.vue';
 import EmbettyVideo from './components/EmbettyVideo.vue';
+import type { EmbettyVueOptions } from './types';
 
-const EmbettyPlugin = {
+const EmbettyPlugin: Plugin<[EmbettyVueOptions?]> = {
   /**
-   * @param {!import('vue').App} app The Vue app instance.
-   * @param {?EmbettyVueOptions} options Options for embetty-vue.
+   * @param app The Vue app instance.
+   * @param options Options for embetty-vue.
    */
-  install(app, options = {}) {
+  install(app: App, options: EmbettyVueOptions = {}) {
     app.component('EmbettyTweet', EmbettyTweet);
     app.component('EmbettyVideo', EmbettyVideo);
     app.config.globalProperties._embettyVueOptions = options;

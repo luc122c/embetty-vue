@@ -1,7 +1,7 @@
 import { createApp } from 'vue';
 import { describe, expect, it, vi } from 'vitest';
 
-import { EmbettyPlugin, EmbettyTweet, EmbettyVideo } from '../src/plugin.js';
+import { EmbettyPlugin, EmbettyTweet, EmbettyVideo } from '../src/plugin';
 
 describe('EmbettyPlugin', () => {
   it('registers both components and the global options', () => {
@@ -32,11 +32,12 @@ describe('browser wrapper', () => {
     vi.resetModules();
     const use = vi.fn();
     const originalCreateApp = vi.fn(() => ({ use }));
-    window.Vue = { createApp: originalCreateApp };
+    const vueGlobal = { createApp: originalCreateApp };
+    window.Vue = vueGlobal as unknown as Window['Vue'];
 
     await import('../src/browser-wrapper.js');
 
-    const app = window.Vue.createApp({});
+    const app = vueGlobal.createApp();
 
     expect(originalCreateApp).toHaveBeenCalledOnce();
     expect(use).toHaveBeenCalledOnce();
